@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un jeu</title>
+</head>
+<body>
+<form th:action="@{/game}"  th:object="${game}" method="post">
+    <input type="text" name="" id="" placeholder="Entrer le nom du jeu" th:field="*{title}">
+    <input type="text" name="" id="" placeholder="Entrer la description du jeu" th:field="*{description}">
+    <input type="date" name="" id="" placeholder="Entrer la date du jeu" th:field="*{publishedAt}">
+    <select th:field="*{console}">
+        <option value="">-- Choisir une console --</option>
+        <option th:each="c : ${consoles}"
+                th:value="${c.id}"
+                th:text="${c.name}">
+        </option>
+    </select>
+    <input type="submit" value="Envoyer" th:value="Envoyer">
+</form>
+</body>
+</html>

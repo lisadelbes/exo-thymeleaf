@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Liste des jeux</h2>
+<div data-th-each="game:${games}">
+    <div>
+        <h2 data-th-text="'Titre : ' + ${game.title}"></h2>
+        <p data-th-text="'Description : ' + ${game.description}"></p>
+        <p data-th-text="'Date : ' + ${game.publishedAt}"></p>
+        <p data-th-text="'Console : ' + ${game.console.name}"></p>
+    </div>
+</div>
+<a href="/game/add">Ajouter un jeu</a>
+</body>
+</html>
